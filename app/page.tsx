@@ -8,8 +8,8 @@ export default function Home() {
       <div className="wrap hero">
         <div>
           <div className="kicker">Invoicing for freelancers</div>
-          <h1>Send the invoice. Get paid. Move on.</h1>
-          <p>Acme writes, sends and follows up your invoices, so you spend your time on the work, not on chasing payments.</p>
+          <h1>Invoices that chase themselves.</h1>
+          <p>Acme sends your invoices, reminds your clients and tells you the moment you are paid. Freelancers on Acme get paid nine days sooner.</p>
           <div className="row">
             <Link href="/pricing" className="btn">Start free</Link>
             <Link href="/features" className="btn ghost">See how it works</Link>
@@ -46,6 +46,13 @@ export default function Home() {
             <div className="card plan pop"><h3>Pro <Badge>Popular</Badge></h3><div className="price">$12 <small>/month</small></div><p>Unlimited invoices and reminders.</p></div>
             <div className="card plan"><h3>Team</h3><div className="price">$29 <small>/month</small></div><p>Up to five people.</p></div>
           </div>
+        </div>
+      </section>
+
+      <section className="block">
+        <div className="wrap">
+          <h2>Works with your tools</h2>
+          <p className="lead">Stripe, your bank, your accountant: Acme connects to the tools you already use. <a href="/integrations">See all integrations</a>.</p>
         </div>
       </section>
 

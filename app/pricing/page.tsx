@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: 'Pricing', description: 'Acme is free
 const plans = [
   { name: 'Free', price: 0, text: 'For your first clients.', items: ['5 invoices a month', 'Card payments', 'Email support'] },
   { name: 'Pro', price: 14, text: 'For full-time freelancers.', items: ['Unlimited invoices', 'Automatic reminders', 'Recurring invoices', 'Expenses'], pop: true },
-  { name: 'Team', price: 29, text: 'For small studios.', items: ['Everything in Pro', 'Up to 5 people', 'Shared clients'] },
+  { name: 'Team', price: 24, text: 'For small studios.', items: ['Everything in Pro', 'Up to 5 people', 'Shared clients'] },
 ];
 
 export default function Pricing() {

@@ -19,6 +19,7 @@ to update the demo, and keep this list in step.
 | Link to /docs, which does not exist | footer | broken link |
 | /plans → /pricing-2024 → /pricing | `next.config.ts` | redirect chain |
 | No share image on /changelog, long description on /about | page metadata | sharing / SEO |
+| Team is $29 on the home page, $24 on /pricing (since the second deploy) | `app/pricing/page.tsx` | price-mismatch, new in Changes |
 
 Deploys: Vercel project `calque-demo` (team Unmake). Calque scans production after each deploy and reviews the
 `staging` branch.
