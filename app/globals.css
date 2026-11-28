@@ -1,0 +1,65 @@
+/* Acme design tokens. Flaws on purpose (see CLAUDE.md): --muted fails contrast, a few half-pixel sizes. */
+:root {
+  --ink: #16181d;
+  --sub: #4a4f5c;
+  --muted: #9a9aa3;
+  --line: #e7e8ec;
+  --bg: #ffffff;
+  --soft: #f5f6f8;
+  --accent: #5a5bd5;
+  --accent-ink: #ffffff;
+  --ok: #1f8a5b;
+  --radius: 10px;
+  --radius-lg: 16px;
+  --space: 24px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); font-size: 16px; line-height: 1.55; }
+a { color: inherit; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+.top { border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+.logo { display: flex; align-items: center; gap: 10px; font-weight: 700; text-decoration: none; letter-spacing: -0.01em; }
+.logo i { width: 26px; height: 26px; border-radius: 8px; background: var(--accent); display: inline-block; }
+.nav { display: flex; gap: 22px; align-items: center; font-size: 14.5px; }
+.nav a { text-decoration: none; color: var(--sub); }
+.btn { display: inline-flex; align-items: center; height: 40px; padding: 0 18px; border-radius: var(--radius); background: var(--accent); color: var(--accent-ink); font-size: 14px; font-weight: 600; text-decoration: none; border: 0; cursor: pointer; }
+.btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+.hero { padding: 88px 0 56px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; }
+.hero h1 { font-size: 52px; line-height: 1.05; letter-spacing: -0.03em; margin: 0 0 18px; }
+.hero p { font-size: 18px; color: var(--sub); margin: 0 0 28px; }
+.hero img { width: 100%; height: auto; border-radius: var(--radius-lg); border: 1px solid var(--line); }
+.kicker { font-size: 13.5px; color: var(--muted); margin-bottom: 14px; }
+.row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.note { font-size: 13px; color: var(--muted); }
+section.block { padding: 64px 0; border-top: 1px solid var(--line); }
+section.block h2 { font-size: 34px; letter-spacing: -0.02em; margin: 0 0 12px; }
+.lead { color: var(--sub); font-size: 17px; max-width: 620px; }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 32px; }
+.card { border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 22px; background: var(--bg); }
+.card h3 { margin: 0 0 6px; font-size: 18px; }
+.card p { margin: 0; color: var(--muted); font-size: 14.5px; }
+.price { font-size: 40px; font-weight: 700; letter-spacing: -0.02em; margin: 10px 0; }
+.price small { font-size: 15px; color: var(--muted); font-weight: 500; }
+.plan ul { padding: 0; list-style: none; margin: 16px 0 22px; display: grid; gap: 8px; font-size: 14.5px; color: var(--sub); }
+.plan.pop { border-color: var(--accent); box-shadow: 0 8px 30px rgba(90, 91, 213, 0.12); }
+.quote { font-size: 20px; line-height: 1.45; letter-spacing: -0.01em; }
+.who { margin-top: 14px; font-size: 13.5px; color: var(--muted); }
+.page { padding: 64px 0; }
+.page h1 { font-size: 44px; letter-spacing: -0.025em; margin: 0 0 12px; }
+.prose { max-width: 680px; color: var(--sub); }
+.prose p { margin: 0 0 16px; }
+.posts { display: grid; gap: 14px; margin-top: 28px; }
+.post { display: block; text-decoration: none; padding: 18px 20px; border: 1px solid var(--line); border-radius: var(--radius-lg); }
+.post b { display: block; font-size: 17px; margin-bottom: 4px; }
+.post span { color: var(--muted); font-size: 13px; }
+label { display: grid; gap: 6px; font-size: 14px; font-weight: 600; }
+input, textarea { font: inherit; font-size: 15px; padding: 0 12px; height: 42px; border: 1px solid var(--line); border-radius: var(--radius); }
+textarea { height: auto; padding: 10px 12px; }
+form.contact { display: grid; gap: 16px; max-width: 460px; margin-top: 28px; }
+.foot { border-top: 1px solid var(--line); margin-top: 40px; padding: 36px 0; font-size: 13px; color: var(--muted); }
+.foot .wrap { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+.foot nav { display: flex; gap: 18px; }
+.foot a { text-decoration: none; }
+@media (max-width: 820px) { .hero, .cards { grid-template-columns: 1fr; } .hero h1 { font-size: 38px; } .nav a.hide { display: none; } }
