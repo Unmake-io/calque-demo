@@ -2,7 +2,7 @@
 :root {
   --ink: #16181d;
   --sub: #4a4f5c;
-  --muted: #9a9aa3;
+  --muted: #6b6f7a;
   --line: #e7e8ec;
   --bg: #ffffff;
   --soft: #f5f6f8;
@@ -24,6 +24,7 @@ a { color: inherit; }
 .logo i { width: 26px; height: 26px; border-radius: 8px; background: var(--accent); display: inline-block; }
 .nav { display: flex; gap: 22px; align-items: center; font-size: 14.5px; }
 .nav a { text-decoration: none; color: var(--sub); }
+.nav a.btn { color: var(--accent-ink); }
 .btn { display: inline-flex; align-items: center; height: 40px; padding: 0 18px; border-radius: var(--radius); background: var(--accent); color: var(--accent-ink); font-size: 14px; font-weight: 600; text-decoration: none; border: 0; cursor: pointer; }
 .btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
 .hero { padding: 88px 0 56px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; }
