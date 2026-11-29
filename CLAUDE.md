@@ -22,6 +22,7 @@ to update the demo, and keep this list in step.
 | /plans → /pricing-2024 → /pricing | `next.config.ts` | redirect chain |
 | No share image on /changelog, long description on /about | page metadata | sharing / SEO |
 | Team is $29 on the home page, $24 on /pricing (since the second deploy) | `app/pricing/page.tsx` | price-mismatch, new in Changes |
+| postcss 8.4.31 (installed by Next.js) has a published vulnerability | `package-lock.json` | dep-vulnerable (OSV.dev); keep the lockfile as it is |
 
 Deploys: Vercel project `calque-demo` (team Unmake). Calque scans production after each deploy and reviews the
 `staging` branch.
