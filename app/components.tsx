@@ -10,6 +10,7 @@ export function Header() {
           <Link href="/pricing">Pricing</Link>
           <Link href="/blog" className="hide">Blog</Link>
           <Link href="/changelog" className="hide">Changelog</Link>
+          <Link href="/contact" className="hide">Sign in</Link>
           <Link href="/pricing" className="btn">Start free</Link>
         </nav>
       </div>
@@ -36,7 +37,7 @@ export function Footer() {
   );
 }
 
-// Flaw on purpose: a hard-coded accent (#5b5bd6) next to the --accent token (#5a5bd5).
+// Flaw on purpose: a hard-coded accent (#8f8dff) next to the --accent token (#8e8cff).
 export function Badge({ children }: { children: React.ReactNode }) {
-  return <span style={{ display: 'inline-block', padding: '3px 10px', borderRadius: 999, background: '#ecebfb', color: '#5b5bd6', fontSize: 12.5, fontWeight: 600 }}>{children}</span>;
+  return <span style={{ display: 'inline-block', padding: '2px 9px', borderRadius: 999, background: 'rgba(143, 141, 255, 0.14)', color: '#8f8dff', fontSize: 12.5, fontWeight: 600 }}>{children}</span>;
 }

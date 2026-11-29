@@ -1,5 +1,7 @@
 # Acme (Calque demo site)
 
+Design (29 Nov 2026): dark. Ink-black background, periwinkle (`--accent`) for what Acme sends, mint (`--paid`) for what got paid, amber (`--late`) for late; Instrument Sans for text, JetBrains Mono for amounts and dates (fontsource packages, no network at build). The hero's ledger field (`app/ledger.tsx`, canvas, plays once, final state under reduced motion) is the one animated moment. Product fragments are HTML, not images, except the dashboard shot (generated from an HTML mock, kept heavy on purpose).
+
 This is the demo site that Calque scans for its public demo at https://getcalque.com/demo. Acme is a fictional
 invoicing app. **Its flaws are on purpose**: each one shows a Calque check. Do not fix them unless the change is meant
 to update the demo, and keep this list in step.
@@ -13,8 +15,8 @@ to update the demo, and keep this list in step.
 | /careers is noindex but in the sitemap | `app/careers/page.tsx` | sitemap noindex |
 | Three primary button variants | `.btn`, `/contact`, `/about` | button drift |
 | Half-pixel text sizes | `app/globals.css` | type scale |
-| Hard-coded accent next to the token | `app/components.tsx` | palette, no token |
-| Heavy, oversized hero image | `public/img/hero.png` | oversized / heavy image |
+| Hard-coded accent (#8f8dff) next to the token (--accent #8e8cff) | `app/components.tsx` | palette, no token |
+| Heavy, oversized dashboard image ("Your whole month at a glance", 2400 px, ~870 KB) | `public/img/hero.png` | oversized / heavy image |
 | Image without alt | `app/about/page.tsx` | accessibility |
 | Link to /docs, which does not exist | footer | broken link |
 | /plans → /pricing-2024 → /pricing | `next.config.ts` | redirect chain |
