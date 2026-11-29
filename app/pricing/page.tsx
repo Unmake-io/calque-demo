@@ -14,9 +14,9 @@ export default function Pricing() {
     <div className="wrap page">
       <h1>Pricing</h1>
       <p className="lead">Start free. Every paid plan comes with a 14-day free trial.</p>
-      <div className="cards">
+      <div className="plans">
         {plans.map((p) => (
-          <div key={p.name} className={'card plan' + (p.pop ? ' pop' : '')}>
+          <div key={p.name} className={'plan' + (p.pop ? ' pop' : '')}>
             <h3>{p.name}</h3>
             <div className="price">${p.price} <small>/month</small></div>
             <p>{p.text}</p>
