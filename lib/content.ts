@@ -1,15 +1,39 @@
-export const posts = [
-  { slug: 'how-to-get-paid-faster', title: 'How to get paid faster: seven habits of freelancers who never chase invoices', date: '2026-11-18', body: 'Clear terms, a short due date and a reminder before the deadline do most of the work. Here is what the fastest-paid freelancers on Acme have in common.' },
-  { slug: 'late-payment-reminders', title: 'Late payment reminders that stay friendly', date: '2026-11-04', body: 'Three reminder emails, a polite tone and a link that pays in one click: the sequence Acme sends for you.' },
-  { slug: 'vat-for-freelancers', title: 'VAT for freelancers in the EU, explained simply', date: '2026-10-21', body: 'When to charge VAT, when the reverse charge applies, and what your invoice must say.' },
-  { slug: 'invoice-numbering', title: 'Invoice numbering: the rules you cannot ignore', date: '2026-10-07', body: 'Sequential, unique and never reused. Acme numbers your invoices for you.' },
-  { slug: 'quotes-that-convert', title: 'Quotes that turn into signed work', date: '2026-09-23', body: 'Short quotes with three options win more often. A template you can copy.' },
-  { slug: 'recurring-invoices', title: 'Recurring invoices for retainers', date: '2026-09-09', body: 'Set it once, Acme sends it every month and tells you when it is paid.' },
-  { slug: 'expenses-in-five-minutes', title: 'Your expenses in five minutes a week', date: '2026-08-26', body: 'Snap the receipt, tag the client, done. Rebill expenses in one click.' },
-  { slug: 'pricing-your-work', title: 'Pricing your work without guessing', date: '2026-08-12', body: 'Day rate, project price or value: how to choose, with real numbers.' },
-  { slug: 'year-end-checklist', title: 'The freelancer year-end checklist', date: '2026-07-29', body: 'Ten things to check before your accountant asks.' },
-  { slug: 'switching-from-spreadsheets', title: 'Switching from spreadsheets to Acme', date: '2026-07-15', body: 'Import your clients and past invoices in a few minutes.' },
-];
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+// Blog posts and changelog entries live in content/ as Markdown files (one per item, fields in front matter, the
+// text as the body), edited in Calque's CMS. Read at build time: every page that uses them is static.
+type Entry = { slug: string; title: string; date: string; body: string };
+
+function front(text: string) {
+  const m = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/.exec(text);
+  const data: Record<string, string> = {};
+  if (!m) return { data, body: text.trim() };
+  for (const line of m[1].split(/\r?\n/)) {
+    const kv = /^([\w-]+):\s*(.*)$/.exec(line);
+    if (!kv) continue;
+    let v = kv[2].trim();
+    if (v.startsWith('"') && v.endsWith('"')) { try { v = JSON.parse(v); } catch { v = v.slice(1, -1); } }
+    else if (v.startsWith("'") && v.endsWith("'")) v = v.slice(1, -1).replace(/''/g, "'");
+    data[kv[1]] = v;
+  }
+  return { data, body: m[2].trim() };
+}
+
+function folder(name: string): Entry[] {
+  const dir = join(process.cwd(), 'content', name);
+  return readdirSync(dir).filter((f) => f.endsWith('.md')).sort().reverse().map((f) => {
+    const { data, body } = front(readFileSync(join(dir, f), 'utf8'));
+    return { slug: f.replace(/\.md$/, ''), title: data.title || '', date: data.date || '', body };
+  });
+}
+
+// Newest first: posts by their date, changelog entries by their file name (2026-11-…).
+export const posts = folder('blog').sort((a, b) => b.date.localeCompare(a.date));
+export const changelog = folder('changelog');
+
+// Each post's cover, found by its slug (public/blog/covers/<slug>.svg).
+export const coverOf = (slug: string) => `/blog/covers/${slug}.svg`;
 
 export const features = [
   { slug: 'invoices', name: 'Invoices', text: 'Beautiful invoices in seconds, numbered and stored for you.' },

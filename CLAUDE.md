@@ -2,6 +2,12 @@
 
 Design (29 Nov 2026): dark. Ink-black background, periwinkle (`--accent`) for what Acme sends, mint (`--paid`) for what got paid, amber (`--late`) for late; Instrument Sans for text, JetBrains Mono for amounts and dates (fontsource packages, no network at build). The hero's ledger field (`app/ledger.tsx`, canvas, plays once, final state under reduced motion) is the one animated moment. Product fragments are HTML, not images, except the dashboard shot (generated from an HTML mock, kept heavy on purpose).
 
+Content (3 Dec 2026): blog posts and changelog entries are Markdown files, edited in Calque's CMS (the demo of that
+feature): `content/blog/<slug>.md` and `content/changelog/<yyyy-mm-name>.md`, fields in front matter, the text as the body,
+read at build time by `lib/content.ts` (a small front matter reader, no dependency added: the lockfile stays as it is).
+Each post's cover is found by its slug, `public/blog/covers/<slug>.svg` (declared as a media folder in Calque, so it can be
+replaced there); `node scripts/covers.mjs` draws the missing ones (`--all` redraws every one). Features stay in code.
+
 This is the demo site that Calque scans for its public demo at https://getcalque.com/demo. Acme is a fictional
 invoicing app. **Its flaws are on purpose**: each one shows a Calque check. Do not fix them unless the change is meant
 to update the demo, and keep this list in step.
