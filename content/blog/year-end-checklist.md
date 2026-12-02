@@ -1,5 +1,5 @@
 ---
-title: The freelancer year-end checklist
+title: The freelancer year-end checklist: ten things to check
 date: 2026-07-29
 ---
 
