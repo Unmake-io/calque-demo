@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
 
-export const metadata: Metadata = { title: 'Pricing', description: 'Acme is free for five invoices a month. Pro is $14 a month for unlimited invoices, reminders and payments.' };
+export const metadata: Metadata = { title: 'Pricing and plans', description: 'Acme is free for five invoices a month. Pro is $14 a month for unlimited invoices, reminders and payments.' };
 
 const plans = [
   { name: 'Free', price: 0, text: 'For your first clients.', items: ['5 invoices a month', 'Card payments', 'Email support'] },
