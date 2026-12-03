@@ -1,0 +1,8 @@
+{
+  "servers": {
+    "calque": {
+      "type": "http",
+      "url": "https://getcalque.com/api/mcp"
+    }
+  }
+}

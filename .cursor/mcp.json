@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "calque": {
+      "url": "https://getcalque.com/api/mcp"
+    }
+  }
+}
