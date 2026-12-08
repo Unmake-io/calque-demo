@@ -29,6 +29,7 @@ to update the demo, and keep this list in step.
 | No share image on /changelog, long description on /about | page metadata | sharing / SEO |
 | Team is $29 on the home page, $24 on /pricing (since the second deploy) | `app/pricing/page.tsx` | price-mismatch, new in Changes |
 | GPTBot may not read /blog/ | `app/robots.ts` | ai-partial (agent readiness) |
+| Pages answer HTML when an agent asks for Markdown (`Accept: text/markdown`) | no content negotiation | markdown-agents (agent readiness, about 16 points) |
 | postcss 8.4.31 (installed by Next.js) has a published vulnerability | `package-lock.json` | dep-vulnerable (OSV.dev); keep the lockfile as it is |
 
 Deploys: Vercel project `calque-demo` (team Unmake). Calque scans production after each deploy and reviews the
