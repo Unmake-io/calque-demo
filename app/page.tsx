@@ -41,7 +41,7 @@ export default function Home() {
       <section className="land">
         <img className="land-img" src="/img/land/hero.webp" alt="" width={1536} height={864} fetchPriority="high" />
         <div className="land-in">
-          <h1>Get Paid On Time,<br />Without Chasing Anyone</h1>
+          <h1>Get Paid On Time, Without Chasing Anyone</h1>
           <p className="land-sub">Send invoices, remind clients politely and watch every payment arrive, all in one quiet tool.</p>
           <Link href="/pricing" className="btn">Start for free</Link>
           {/* Flaw on purpose: 7 days here, 14 on /pricing. */}
