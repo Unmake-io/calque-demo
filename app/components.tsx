@@ -3,15 +3,17 @@ import Link from 'next/link';
 export function Header() {
   return (
     <header className="top">
-      <div className="wrap">
-        <Link href="/" className="logo"><i aria-hidden="true" />Acme</Link>
-        <nav className="nav">
-          <Link href="/features" className="hide">Features</Link>
+      <div className="top-in">
+        <Link href="/" className="logo" aria-label="Acme home"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 4h10v10H9a5 5 0 0 1-5-5zM18 4h10v5a5 5 0 0 1-5 5h-5zM4 18h5a5 5 0 0 1 5 5v5H4zM18 18h5a5 5 0 0 1 5 5v5H18z" fill="currentColor" /></svg></Link>
+        <nav className="nav nav-mid">
           <Link href="/pricing">Pricing</Link>
+          <Link href="/features" className="hide">Features</Link>
           <Link href="/blog" className="hide">Blog</Link>
           <Link href="/changelog" className="hide">Changelog</Link>
+        </nav>
+        <nav className="nav nav-end">
           <Link href="/contact" className="hide">Sign in</Link>
-          <Link href="/pricing" className="btn">Start free</Link>
+          <Link href="/pricing" className="btn sm">Try free</Link>
         </nav>
       </div>
     </header>
